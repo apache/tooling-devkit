@@ -169,6 +169,18 @@ run_it
 [ "$(wc -l < "$work/interrupted/yarn-calls")" -eq 3 ] ||
     fail 'going back to the old lockfile trusted a stamp an interrupted install left' "$output"
 
+# --- a repository with no frontend installs nothing, and goes on ------------------------
+# A library has no assets/ at all. The script runs before every container command, so
+# failing there would stop every one of them.
+mkdir -p "$work/library/bin"
+assets="$work/library/assets"
+set +e
+output=$(PATH="$stub_path:$PATH" sh "$subject" "$assets" 2>&1)
+status=$?
+set -e
+[ "$status" -eq 0 ] || fail 'a repository with no assets/ stopped the command' "$output"
+[ ! -e "$assets" ] || fail 'a repository with no assets/ got one' "$output"
+
 # --- both entry points still call it ------------------------------------------------------
 # Nothing else notices if one stops. The whole point of the file is that container.sh and
 # e2e-container.sh ask the same question, which is the difference seed-volumes.sh was

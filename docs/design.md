@@ -455,3 +455,25 @@ needs one; a test file with none is estimated from its test count.
 **Not done.** The selection with `--maxfail=1`, as the fast stage has it: the gate is the last local run
 before a push, and one failure at a time is a push round per failure. A gate that runs the selection and then
 the whole suite in the background: it would still hold the slot, and the load, for as long as the suite.
+
+## 16. A repository with no app and no frontend
+
+**Why.** apache/tooling-authz is a Python library under `src/`, with no `app/` and no `assets/`. With the kit as
+it was, every container command stopped in the node step (`ensure-node-modules.sh` read `assets/` before
+anything else), `make test` and `make lint` failed in the frontend half, the fast stage never recorded a whole
+green run because the frontend half never passed, and the quality meters measured `app/`, `scripts/` and
+`server.py`: on a library, the kit's own scripts and none of its code, while the ratchet said it held.
+
+**Decided.** A repository says where its own Python code is with `DEVKIT_PACKAGE` in `devkit.conf`, `app` where
+it says nothing. The quality meters read it from the tree they measure, so that a base measured in a checkout
+of its own is read where its own code is, and `make test-coverage` measures it. Where there is no
+`assets/package.json`, `ensure-node-modules.sh` installs nothing, and `lint` and `test-frontend` say there is no
+frontend and pass; `test-frontend` still records its half, so `test` and the fast stage's record work as they do
+in a service.
+
+**Costs.** One more key in `devkit.conf`. A service that loses its `assets/package.json` by mistake is told
+"no frontend" by a passing target, not by a failing one: the frontend's CI job, which is the service's own, is
+what notices.
+
+**Not done.** A list of source roots: a library has one, and a service has `app`. A setting that switches the
+frontend off: the absence of `assets/package.json` already says it, and a setting could disagree with the tree.

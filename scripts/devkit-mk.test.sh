@@ -104,6 +104,26 @@ included=$(service 'include $(dir $(firstword $(MAKEFILE_LIST)))scripts/local/ex
 mkdir -p "$included/scripts/local" && : >"$included/scripts/local/extra.mk"
 said=$(dry -C "$included" check) || fail "an include before the fragment's moved where it is looked for: $said"
 
+# A repository with no frontend - a library - passes lint and test-frontend with nothing to run, and one with
+# a frontend runs yarn: a stub that says what it was asked stands in for it.
+library=$(service "" "$own" library)
+said=$(make -s -C "$library" test-frontend FAST_STAGE=true 2>&1) || fail "test-frontend failed without a frontend: $said"
+case $said in *"no frontend"*) ;; *) fail "test-frontend does not say there is no frontend: $said" ;; esac
+said=$(make -s -C "$library" lint 2>&1) || fail "lint failed without a frontend: $said"
+frontend=$(service "" "$own" frontend)
+mkdir -p "$frontend/assets" "$work/bin"
+printf '{"name":"assets"}\n' >"$frontend/assets/package.json"
+printf '#!/bin/sh\necho "yarn $*"\n' >"$work/bin/yarn" && chmod +x "$work/bin/yarn"
+said=$(PATH="$work/bin:$PATH" make -s -C "$frontend" test-frontend lint FAST_STAGE=true 2>&1)
+case $said in *"yarn test"*"yarn lint"*) ;; *) fail "a frontend's tests and lint are not run with yarn: $said" ;; esac
+
+# Coverage measures the repository's own code: app, unless devkit.conf names another directory.
+said=$(dry -C "$dir" test-coverage)
+case $said in *"--cov=app "*) ;; *) fail "test-coverage does not measure app by default: $said" ;; esac
+printf 'DEVKIT_PACKAGE=src/pkg\n' >>"$library/devkit.conf"
+said=$(dry -C "$library" test-coverage)
+case $said in *"--cov=src/pkg "*) ;; *) fail "test-coverage does not measure DEVKIT_PACKAGE: $said" ;; esac
+
 # Nothing on stderr: no warning about a recipe defined twice, and nothing the fragment could not read.
 err=$(make -n -C "$dir" check 2>&1 >/dev/null)
 [ -z "$err" ] || fail "make said something on stderr for a service that defines none of the fragment's targets: $err"
