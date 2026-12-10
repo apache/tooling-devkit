@@ -1,10 +1,15 @@
 # Tooling devkit
 
-The developer files that every Apache Tooling repository shares: the agent rules, the Bash guard, the
+The developer files that several Apache Tooling repository share: the agent rules, the Bash guard, the
 commands and the scripts. One source, so that a fix made in one repository reaches the
 others instead of drifting. The decision is D-18 in
 [apache/tooling-migration](https://github.com/apache/tooling-migration); the work is tracked in
 [tooling-migration#50](https://github.com/apache/tooling-migration/issues/50).
+
+1. [apache/tooling-agenda](https://github.com/apache/tooling-agenda)
+2. [apache/tooling-roster](https://github.com/apache/tooling-roster)
+3. [apache/tooling-secretary-records](https://github.com/apache/tooling-secretary-records)
+4. [apache/tooling-directory](https://github.com/apache/tooling-directory)
 
 ## What is here
 
