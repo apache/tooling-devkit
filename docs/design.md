@@ -477,3 +477,25 @@ what notices.
 
 **Not done.** A list of source roots: a library has one, and a service has `app`. A setting that switches the
 frontend off: the absence of `assets/package.json` already says it, and a setting could disagree with the tree.
+
+## 17. The design book is a shared file, and names its service
+
+Accepted.
+
+**Why.** Each service with pages has a user interface of its own, and all of them follow the design book that
+tooling-agenda wrote: its tokens, chips, components and keyboard model. A service kept a copy by hand, and the
+copy fell behind the source without anything saying so.
+
+**Decided.** The book is `design/design-book.html` here, copied to `docs/design-book.html` in each service. The
+drift check holds the copies to it, as it does every other shared file. It comes in as tooling-agenda wrote it,
+and is the one shared file that names a service and cites that service's pull requests (10): its examples are
+that service's pages, and chapters 20 to 23 are about those pages only. A service with no pages leaves it out
+with `DEVKIT_SKIP`.
+
+**Costs.** A design change in tooling-agenda, which until now changed its book in the same pull request, needs a
+pull request here first and a sync after it. The book reads as one service's to the others, and an example in
+it can name a page that a service does not have.
+
+**Not done.** Splitting the book into a shared system and a chapter for each service's pages: a rewrite of most
+of the book, worth doing when a second service's pages need a chapter. A copy kept by hand in each service: it
+is what fell behind.

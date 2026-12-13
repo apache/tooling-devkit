@@ -34,7 +34,7 @@ line that says what replaced it.
 ## Shared files
 
 A file listed in `devkit.files` is copied to every repository, so it must work in one that is not
-tooling-agenda: no service name, and no variable with a prefix other than `DEVKIT_`. It starts with the line
+tooling-agenda: no service name, and no variable with a prefix other than `DEVKIT_`. The design book is the one exception (`docs/design.md`, 17). It starts with the line
 that names the kit. A new shared file goes in `devkit.files`, and a new file that stays here is declared in
 `scripts/devkit-files.test.sh`; that test says what is missing. Run `make test` before you commit.
 
