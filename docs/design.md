@@ -489,8 +489,8 @@ copy fell behind the source without anything saying so.
 **Decided.** The book is `design/design-book.html` here, copied to `docs/design-book.html` in each service. The
 drift check holds the copies to it, as it does every other shared file. It comes in as tooling-agenda wrote it,
 and is the one shared file that names a service and cites that service's pull requests (10): its examples are
-that service's pages, and chapters 20 to 23 are about those pages only. A service with no pages leaves it out
-with `DEVKIT_SKIP`.
+that service's pages, and chapters 20 to 23 are about those pages only. Each of the four services has pages
+and takes it; a repository with none, apache/tooling-authz (16), names `docs/design-book.html` in `DEVKIT_SKIP`.
 
 **Costs.** A design change in tooling-agenda, which until now changed its book in the same pull request, needs a
 pull request here first and a sync after it. The book reads as one service's to the others, and an example in
