@@ -499,3 +499,22 @@ it can name a page that a service does not have.
 **Not done.** Splitting the book into a shared system and a chapter for each service's pages: a rewrite of most
 of the book, worth doing when a second service's pages need a chapter. A copy kept by hand in each service: it
 is what fell behind.
+
+## 18. The settings name the plugin of the design skill
+
+**Why.** Each service with pages asks for the `frontend-design` skill before an interface change, beside its
+design book (17). The services named the skill and not where it comes from, so a session without it could only
+leave it out and say so in its pull request.
+
+**Decided.** `.claude/settings.json` names the marketplace `anthropic-agent-skills` (`anthropics/skills` on
+GitHub) in `extraKnownMarketplaces`, and turns its plugin `example-skills`, which carries the skill, on in
+`enabledPlugins`. `AGENTS.shared.md` gives the command that installs it. The rule that asks for the skill stays in
+each service's own `AGENTS.md`: a repository with no pages has the plugin and no rule that asks for it.
+
+**Costs.** Claude Code does not download a plugin that project settings turn on: each clone installs it once, and
+a session without it says it is not installed. A cloud session does not add the marketplace. The plugin carries
+other skills too, which load only when a session asks for them. The marketplace is a repository outside the kit,
+followed at whatever commit Claude Code fetched: the settings name no commit.
+
+**Not done.** A copy of the skill in the kit: it is Anthropic's, and a copy would fall behind it. Installing the
+plugin from a hook: a hook that installs software is not one a reviewer expects in a settings file.
