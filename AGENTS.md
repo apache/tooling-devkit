@@ -1,8 +1,9 @@
 # AGENTS.md
 
 Notes for AI coding agents working in this repository, the devkit: the one source of the developer files that
-every Apache Tooling repository shares. `AGENTS.shared.md` is the file the kit gives to services. It is not the
-rules for working here, and this file does not import it.
+the repositories of the migration share (apache/tooling-migration, D-18), not every Apache Tooling repository.
+`AGENTS.shared.md` is the file the kit gives to services. It is not the rules for working here, and this file does
+not import it.
 
 [README.md](README.md) says what the kit is. [docs/design.md](docs/design.md) says why it is the way it is.
 
