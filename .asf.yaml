@@ -1,5 +1,5 @@
 github:
-  description: "Developer files shared by the Apache Tooling repositories: agent rules, Bash guard, commands, scripts and CI workflows"
+  description: "Developer files shared by the repositories of the Tooling migration: agent rules, Bash guard, commands and scripts"
   del_branch_on_merge: true
   features:
     issues: true
